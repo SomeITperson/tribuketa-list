@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТриБукета — выберите город</title>
+<meta name="description" content="Доставка цветов в 67 городах России. Выберите свой город.">
+<style>
+  :root {
+    --green: #97ac8c;
+    --green-deep: #6f8566;
+    --ink: #2c352a;
+    --muted: #7d8b77;
+    --bg: #f4f7f1;
+    --card: #ffffff;
+    --line: #e2e9dc;
+    --radius: 20px;
+    --ratio: 2 / 1;          /* пропорция карточки; для 4:3 поставьте 4 / 3 */
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    padding: 32px 16px 56px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  .mark {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--green-deep);
+  }
+  .tagline { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .search { position: relative; margin: 0 0 20px; }
+  .search input {
+    width: 100%;
+    padding: 15px 18px;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder { color: #a9b5a4; }
+  .search input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(151, 172, 140, .22);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    aspect-ratio: var(--ratio);
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--green);
+    box-shadow: 0 6px 18px rgba(111, 133, 102, .16);
+    outline: none;
+  }
+  .city { font-size: 17px; font-weight: 600; line-height: 1.25; }
+  .host { font-size: 13px; color: var(--muted); word-break: break-all; }
+
+  .empty {
+    margin-top: 24px;
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--card);
+    border: 1.5px dashed var(--line);
+    border-radius: var(--radius);
+  }
+
+  footer { margin-top: 32px; text-align: center; font-size: 14px; color: var(--muted); }
+  footer a { color: var(--green-deep); }
+
+  @media (max-width: 420px) {
+    body { padding: 24px 12px 40px; }
+    .grid { gap: 10px; }
+    .card { padding: 12px 14px; border-radius: 16px; }
+    .city { font-size: 15px; }
+    .host { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="mark">ТриБукета</p>
+      <p class="tagline">Доставка цветов в 67 городах России</p>
+    </header>
+
+    <div class="search">
+      <input id="q" type="search" autocomplete="off" placeholder="Начните вводить город — например, Казань">
+    </div>
+
+    <div class="grid" id="grid">
+      <a class="card" href="https://tribuketa.ru" data-search="москва msk мск moscow подмосковье">
+        <span class="city">Москва</span>
+        <span class="host">tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://spb.tribuketa.ru" data-search="санкт-петербург spb спб питер петербург санкт петербург ленинград">
+        <span class="city">Санкт-Петербург</span>
+        <span class="host">spb.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://novosibirsk.tribuketa.ru" data-search="новосибирск novosibirsk новосиб нск">
+        <span class="city">Новосибирск</span>
+        <span class="host">novosibirsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://kazan.tribuketa.ru" data-search="казань kazan кзн">
+        <span class="city">Казань</span>
+        <span class="host">kazan.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://nn.tribuketa.ru" data-search="нижний новгород nn ннов нижний новгород">
+        <span class="city">Нижний Новгород</span>
+        <span class="host">nn.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://chelyabinsk.tribuketa.ru" data-search="челябинск chelyabinsk челяба чел">
+        <span class="city">Челябинск</span>
+        <span class="host">chelyabinsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://samara.tribuketa.ru" data-search="самара samara">
+        <span class="city">Самара</span>
+        <span class="host">samara.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://ufa.tribuketa.ru" data-search="уфа ufa уфы уфе уфу">
+        <span class="city">Уфа</span>
+        <span class="host">ufa.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://rostov.tribuketa.ru" data-search="ростов-на-дону rostov ростов ростов на дону рнд">
+        <span class="city">Ростов-на-Дону</span>
+        <span class="host">rostov.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://krasnodar.tribuketa.ru" data-search="краснодар krasnodar крд">
+        <span class="city">Краснодар</span>
+        <span class="host">krasnodar.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://omsk.tribuketa.ru" data-search="омск omsk">
+        <span class="city">Омск</span>
+        <span class="host">omsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://krasnoyarsk.tribuketa.ru" data-search="красноярск krasnoyarsk крск">
+        <span class="city">Красноярск</span>
+        <span class="host">krasnoyarsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://voronezh.tribuketa.ru" data-search="воронеж voronezh">
+        <span class="city">Воронеж</span>
+        <span class="host">voronezh.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://perm.tribuketa.ru" data-search="пермь perm">
+        <span class="city">Пермь</span>
+        <span class="host">perm.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://volgograd.tribuketa.ru" data-search="волгоград volgograd вгг">
+        <span class="city">Волгоград</span>
+        <span class="host">volgograd.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://saratov.tribuketa.ru" data-search="саратов saratov">
+        <span class="city">Саратов</span>
+        <span class="host">saratov.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://tyumen.tribuketa.ru" data-search="тюмень tyumen">
+        <span class="city">Тюмень</span>
+        <span class="host">tyumen.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://tolyatti.tribuketa.ru" data-search="тольятти tolyatti">
+        <span class="city">Тольятти</span>
+        <span class="host">tolyatti.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://izhevsk.tribuketa.ru" data-search="ижевск izhevsk">
+        <span class="city">Ижевск</span>
+        <span class="host">izhevsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://barnaul.tribuketa.ru" data-search="барнаул barnaul">
+        <span class="city">Барнаул</span>
+        <span class="host">barnaul.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://ulyanovsk.tribuketa.ru" data-search="ульяновск ulyanovsk">
+        <span class="city">Ульяновск</span>
+        <span class="host">ulyanovsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://irkutsk.tribuketa.ru" data-search="иркутск irkutsk">
+        <span class="city">Иркутск</span>
+        <span class="host">irkutsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://habarovsk.tribuketa.ru" data-search="хабаровск habarovsk хабара">
+        <span class="city">Хабаровск</span>
+        <span class="host">habarovsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://vladivostok.tribuketa.ru" data-search="владивосток vladivostok владик">
+        <span class="city">Владивосток</span>
+        <span class="host">vladivostok.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://yaroslavl.tribuketa.ru" data-search="ярославль yaroslavl">
+        <span class="city">Ярославль</span>
+        <span class="host">yaroslavl.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://tomsk.tribuketa.ru" data-search="томск tomsk">
+        <span class="city">Томск</span>
+        <span class="host">tomsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://orenburg.tribuketa.ru" data-search="оренбург orenburg">
+        <span class="city">Оренбург</span>
+        <span class="host">orenburg.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://kemerovo.tribuketa.ru" data-search="кемерово kemerovo">
+        <span class="city">Кемерово</span>
+        <span class="host">kemerovo.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://novokuznetsk.tribuketa.ru" data-search="новокузнецк novokuznetsk новокузня">
+        <span class="city">Новокузнецк</span>
+        <span class="host">novokuznetsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://nabchelny.tribuketa.ru" data-search="набережные челны nabchelny челны челнов набережные челны">
+        <span class="city">Набережные Челны</span>
+        <span class="host">nabchelny.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://astrakhan.tribuketa.ru" data-search="астрахань astrakhan">
+        <span class="city">Астрахань</span>
+        <span class="host">astrakhan.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://penza.tribuketa.ru" data-search="пенза penza">
+        <span class="city">Пенза</span>
+        <span class="host">penza.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://lipetsk.tribuketa.ru" data-search="липецк lipetsk">
+        <span class="city">Липецк</span>
+        <span class="host">lipetsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://kirov.tribuketa.ru" data-search="киров kirov">
+        <span class="city">Киров</span>
+        <span class="host">kirov.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://cheboksary.tribuketa.ru" data-search="чебоксары cheboksary">
+        <span class="city">Чебоксары</span>
+        <span class="host">cheboksary.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://kaliningrad.tribuketa.ru" data-search="калининград kaliningrad кенигсберг кгд">
+        <span class="city">Калининград</span>
+        <span class="host">kaliningrad.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://kursk.tribuketa.ru" data-search="курск kursk">
+        <span class="city">Курск</span>
+        <span class="host">kursk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://magnitogorsk.tribuketa.ru" data-search="магнитогорск magnitogorsk магнитка">
+        <span class="city">Магнитогорск</span>
+        <span class="host">magnitogorsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://tver.tribuketa.ru" data-search="тверь tver">
+        <span class="city">Тверь</span>
+        <span class="host">tver.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://bryansk.tribuketa.ru" data-search="брянск bryansk">
+        <span class="city">Брянск</span>
+        <span class="host">bryansk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://ivanovo.tribuketa.ru" data-search="иваново ivanovo">
+        <span class="city">Иваново</span>
+        <span class="host">ivanovo.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://belgorod.tribuketa.ru" data-search="белгород belgorod">
+        <span class="city">Белгород</span>
+        <span class="host">belgorod.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://sochi.tribuketa.ru" data-search="сочи sochi">
+        <span class="city">Сочи</span>
+        <span class="host">sochi.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://vladimir.tribuketa.ru" data-search="владимир vladimir">
+        <span class="city">Владимир</span>
+        <span class="host">vladimir.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://arkhangelsk.tribuketa.ru" data-search="архангельск arkhangelsk архангельск">
+        <span class="city">Архангельск</span>
+        <span class="host">arkhangelsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://kurgan.tribuketa.ru" data-search="курган kurgan">
+        <span class="city">Курган</span>
+        <span class="host">kurgan.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://smolensk.tribuketa.ru" data-search="смоленск smolensk">
+        <span class="city">Смоленск</span>
+        <span class="host">smolensk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://kaluga.tribuketa.ru" data-search="калуга kaluga">
+        <span class="city">Калуга</span>
+        <span class="host">kaluga.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://chita.tribuketa.ru" data-search="чита chita читы чите читу">
+        <span class="city">Чита</span>
+        <span class="host">chita.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://saransk.tribuketa.ru" data-search="саранск saransk">
+        <span class="city">Саранск</span>
+        <span class="host">saransk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://surgut.tribuketa.ru" data-search="сургут surgut">
+        <span class="city">Сургут</span>
+        <span class="host">surgut.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://volzhskiy.tribuketa.ru" data-search="волжский volzhskiy">
+        <span class="city">Волжский</span>
+        <span class="host">volzhskiy.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://nizhnevartovsk.tribuketa.ru" data-search="нижневартовск nizhnevartovsk вартовск">
+        <span class="city">Нижневартовск</span>
+        <span class="host">nizhnevartovsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://vologda.tribuketa.ru" data-search="вологда vologda">
+        <span class="city">Вологда</span>
+        <span class="host">vologda.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://kms.tribuketa.ru" data-search="комсомольск-на-амуре kms комсомольск комсомольск на амуре комса">
+        <span class="city">Комсомольск-на-Амуре</span>
+        <span class="host">kms.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://petrozavodsk.tribuketa.ru" data-search="петрозаводск petrozavodsk">
+        <span class="city">Петрозаводск</span>
+        <span class="host">petrozavodsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://ntagil.tribuketa.ru" data-search="нижний тагил ntagil тагил нижний тагил">
+        <span class="city">Нижний Тагил</span>
+        <span class="host">ntagil.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://sevastopol.tribuketa.ru" data-search="севастополь sevastopol">
+        <span class="city">Севастополь</span>
+        <span class="host">sevastopol.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://novorossiysk.tribuketa.ru" data-search="новороссийск novorossiysk новорос">
+        <span class="city">Новороссийск</span>
+        <span class="host">novorossiysk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://shakhty.tribuketa.ru" data-search="шахты shakhty">
+        <span class="city">Шахты</span>
+        <span class="host">shakhty.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://bratsk.tribuketa.ru" data-search="братск bratsk">
+        <span class="city">Братск</span>
+        <span class="host">bratsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://angarsk.tribuketa.ru" data-search="ангарск angarsk">
+        <span class="city">Ангарск</span>
+        <span class="host">angarsk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://blagoveshensk.tribuketa.ru" data-search="благовещенск blagoveshensk">
+        <span class="city">Благовещенск</span>
+        <span class="host">blagoveshensk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://vnovgorod.tribuketa.ru" data-search="великий новгород vnovgorod великий новгород">
+        <span class="city">Великий Новгород</span>
+        <span class="host">vnovgorod.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://nahodka.tribuketa.ru" data-search="находка nahodka">
+        <span class="city">Находка</span>
+        <span class="host">nahodka.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://ussuriysk.tribuketa.ru" data-search="уссурийск ussuriysk">
+        <span class="city">Уссурийск</span>
+        <span class="host">ussuriysk.tribuketa.ru</span>
+      </a>
+      <a class="card" href="https://anapa.tribuketa.ru" data-search="анапа anapa">
+        <span class="city">Анапа</span>
+        <span class="host">anapa.tribuketa.ru</span>
+      </a>
+    </div>
+
+    <p class="empty" id="empty" hidden>
+      Такого города не нашлось. Напишите нам — подскажем ближайший магазин с доставкой.
+    </p>
+
+    <footer>Не нашли свой город? <a href="https://vk.me/club136822158">Напишите во ВКонтакте</a></footer>
+  </div>
+
+<script>
+  var input = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var empty = document.getElementById('empty');
+
+  function norm(s) { return s.toLowerCase().replace(/ё/g, 'е').trim(); }
+
+  function filter() {
+    var q = norm(input.value);
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var hit = !q || cards[i].getAttribute('data-search').indexOf(q) !== -1;
+      cards[i].hidden = !hit;
+      if (hit) shown++;
+    }
+    empty.hidden = shown > 0;
+  }
+
+  input.addEventListener('input', filter);
+</script>
+</body>
+</html>
